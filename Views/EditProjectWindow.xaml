@@ -1,0 +1,163 @@
+﻿<Window x:Class="SmartAOI.Views.EditProjectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SmartAOI.Core.Controls"
+        Title="{DynamicResource S.EditProject.Title}" Height="720" Width="1270"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="{DynamicResource ThemeBg}"
+        Foreground="{DynamicResource ThemeText}">
+
+    <Window.Resources>
+        <Style x:Key="EditLabelStyle" TargetType="controls:LabeledTextBox">
+            <Setter Property="Margin" Value="12"/>
+            <Setter Property="TextBoxWidth" Value="120"/>
+        </Style>
+
+        <Style x:Key="PinTypeDataGridStyle" TargetType="DataGrid" BasedOn="{StaticResource ThemedDataGridStyle}">
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="IsReadOnly" Value="False"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            
+        </Style>
+
+        <Style x:Key="PinTypeTextColumnStyle" TargetType="TextBlock" BasedOn="{StaticResource DataGridTextColumnStyle}">
+            <Setter Property="FontSize" Value="21"/>
+        </Style>
+
+        <Style x:Key="PinTypeEditingStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="21"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FF1E1E1E"/>
+            <Setter Property="CaretBrush" Value="#FF1E1E1E"/>
+            <Setter Property="SelectionBrush" Value="#FF1863DA"/>
+            <Setter Property="Padding" Value="4,0"/>
+        </Style>
+
+        <Style x:Key="MoveButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="#FFB8D4F0" BorderThickness="1" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FF1863DA"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FF0F4C81"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <controls:TitleBarControl Grid.Row="0" Title="{DynamicResource S.EditProject.Title}" TitleIcon="&#9999;&#65039;"/>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="20">
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource S.EditProject.GrpBasic}" Foreground="{DynamicResource ThemeText}" FontSize="14" FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                        
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="{DynamicResource S.EditProject.LightControl}" Height="28" Padding="12,0"
+                                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"
+                                    Click="BtnLightControl_Click" Cursor="Hand"/>
+                            <Button x:Name="btnToggleVisionFlow" Content="{DynamicResource S.EditProject.UnloadFlow}" Height="28" Padding="12,0" Margin="10,0,0,0"
+                                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"
+                                    Click="BtnToggleVisionFlow_Click" Cursor="Hand"
+                                    ToolTip="{DynamicResource S.EditProject.UnloadFlowTip}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="6" Padding="10">
+                        <UniformGrid Columns="4" HorizontalAlignment="Center">
+                            <controls:LabeledTextBox LabelText="{DynamicResource S.Common.BoardWidth}" Text="{Binding BoardWidth, UpdateSourceTrigger=PropertyChanged}" Mode="Top" Style="{StaticResource EditLabelStyle}"/>
+                            <controls:LabeledTextBox LabelText="{DynamicResource S.Common.BoardHeight}" Text="{Binding BoardHeight, UpdateSourceTrigger=PropertyChanged}" Mode="Top" Style="{StaticResource EditLabelStyle}"/>
+                            <controls:LabeledTextBox LabelText="{DynamicResource S.Common.Overlap}" Text="{Binding Overlap, UpdateSourceTrigger=PropertyChanged}" Mode="Top" Style="{StaticResource EditLabelStyle}"/>
+                            <controls:LabeledTextBox LabelText="{DynamicResource S.Common.CameraExposure}" Text="{Binding CameraExposureValue, UpdateSourceTrigger=PropertyChanged}" Mode="Top" Style="{StaticResource EditLabelStyle}"/>
+                        </UniformGrid>
+                    </Border>
+
+                    <Grid Margin="0,20,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource S.EditProject.GrpInspect}" Foreground="{DynamicResource ThemeText}" FontSize="14" FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{DynamicResource S.EditProject.BoardFocus}" VerticalAlignment="Center" Margin="40,0,8,0" Foreground="{DynamicResource ThemeText}"/>
+                        <TextBox Grid.Column="2" Text="{Binding BoardFocusValue, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="100" Height="30" FontSize="21" TextAlignment="Center" VerticalContentAlignment="Center"
+                                 HorizontalAlignment="Left"
+                                 Background="{DynamicResource ThemePanelBg}"
+                                 Foreground="{DynamicResource ThemeText}"
+                                 BorderBrush="{DynamicResource ThemeBorder}"/>
+                        <Button Grid.Column="3" x:Name="btnMoveBoardFocus" Content="&#9166;" Style="{StaticResource MoveButtonStyle}"
+                                Margin="8,0,0,0" ToolTip="{DynamicResource S.EditProject.MoveToBoardFocus}" Click="BtnMoveBoardFocus_Click"/>
+                    </Grid>
+
+                    <TextBlock Text="{DynamicResource S.EditProject.Remark}" Foreground="{DynamicResource ThemeText}" FontSize="14" FontWeight="Bold" Margin="0,20,0,10"/>
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="6" Padding="10">
+                        <TextBox Text="{Binding Remark, UpdateSourceTrigger=PropertyChanged}"
+                                 Height="35"
+                                 Background="{DynamicResource ThemePanelBg}"
+                                 Foreground="{DynamicResource ThemeText}"
+                                 BorderBrush="{DynamicResource ThemeBorder}"
+                                 VerticalContentAlignment="Center"
+                                 FontSize="13"
+                                 AcceptsReturn="False"/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Padding="20,12" Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnOk" Content="{DynamicResource S.Common.Ok}" Style="{StaticResource CommonRadiusButtonStyle}" Click="BtnOk_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="btnCancel" Content="{DynamicResource S.Common.Cancel}" Style="{StaticResource CommonRadiusButtonStyle}" Click="BtnCancel_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="SmartAOI.Core.Controls.LabeledTextBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="root">
+
+    <UserControl.Resources>
+        
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+ 
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="Width" Value="110"/>
+ 
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource ThemeActive}"/>
+                </Trigger>
+ 
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource ThemeActive}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        
+        <StackPanel x:Name="TopPanel" Visibility="Visible">
+            <TextBlock x:Name="TopLabel"
+                       Text="{Binding LabelText, ElementName=root}"
+                       Foreground="{Binding LabelForeground, ElementName=root}"
+                       FontSize="13"
+                       Margin="0,0,0,4"
+                       HorizontalAlignment="Left"/>
+            <TextBox Text="{Binding Text, ElementName=root, UpdateSourceTrigger=LostFocus}"
+                     BorderBrush="{Binding TextBoxBorderBrush, ElementName=root}"
+                     BorderThickness="{Binding TextBoxBorderThickness, ElementName=root}"
+                     HorizontalAlignment="Left"/>
+        </StackPanel>
+
+        <Grid x:Name="LeftPanel" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       Text="{Binding LabelText, ElementName=root}"
+                       Foreground="{Binding LabelForeground, ElementName=root}"
+                       FontSize="13"
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+            <TextBox Grid.Column="1"
+                     Text="{Binding Text, ElementName=root, UpdateSourceTrigger=LostFocus}"
+                     BorderBrush="{Binding TextBoxBorderBrush, ElementName=root}"
+                     BorderThickness="{Binding TextBoxBorderThickness, ElementName=root}"
+                     VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,300 @@
+﻿<Window x:Class="SmartAOI.Views.PatternTemplateDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SmartAOI.Core.Controls"
+        Title="GlobalContourMatch" Width="900" Height="640" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="{DynamicResource ThemeBg}"
+        Foreground="{DynamicResource ThemeText}">
+
+    <Window.Resources>
+        <Style x:Key="TplLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+        <Style x:Key="SmallBtn" TargetType="Button">
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Background" Value="{DynamicResource ThemePanelBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="ParamBox" TargetType="TextBox">
+            <Setter Property="Width" Value="72"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource ThemePanelBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+        </Style>
+        <Style x:Key="ParamCombo" TargetType="ComboBox">
+            <Setter Property="Width" Value="110"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="{DynamicResource ThemePanelBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+        </Style>
+        <Style x:Key="LabelCol" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Width" Value="108"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>
+
+        <Style x:Key="TplCheckBtn" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource ThemeHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <controls:TitleBarControl Grid.Row="0" x:Name="titleBar" TitleIcon="◎"
+                                      Title="{DynamicResource S.PatTpl.Title}"/>
+
+            <Border Grid.Row="1" Padding="14,8" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource S.PatTpl.TrainingImage}" Style="{StaticResource TplLabel}"
+                               Foreground="{DynamicResource ThemeSubText}"/>
+                    <TextBlock x:Name="txtImageSource" Style="{StaticResource TplLabel}" Margin="10,0,0,0"
+                               Foreground="{DynamicResource ThemeSubText}"/>
+                    <TextBlock x:Name="txtImageSize" Style="{StaticResource TplLabel}" Margin="14,0,0,0"
+                               Foreground="{DynamicResource ThemeSubText}"/>
+                </StackPanel>
+            </Border>
+
+            <TabControl x:Name="tabControl" Grid.Row="2" Margin="10,8,10,6" Background="{DynamicResource ThemeBg}"
+                        BorderBrush="{DynamicResource ThemeBorder}"
+                        Foreground="{DynamicResource ThemeText}">
+
+                <TabItem Header="{DynamicResource S.PatTpl.TabTemplate}">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="310"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0" Margin="0,0,10,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                                <Button x:Name="btnNewTemplate" Style="{StaticResource SmallBtn}"
+                                        Content="{DynamicResource S.PatTpl.CreateTemplate}" Click="BtnNewTemplate_Click"/>
+                            </StackPanel>
+
+                            <Border Grid.Row="1" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
+                                    Background="{DynamicResource ThemePanelBg}">
+                                <ListBox x:Name="lbTemplates" BorderThickness="0"
+                                         Background="Transparent"
+                                         Foreground="{DynamicResource ThemeText}"
+                                         SelectionChanged="LbTemplates_SelectionChanged"
+                                         MouseDoubleClick="LbTemplates_MouseDoubleClick"
+                                         FontSize="13">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Padding" Value="6,4"/>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="26"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Grid.Column="0" Text="{Binding Index}" FontSize="12"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource ThemeSubText}"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="13"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Status}" FontSize="11"
+                                                           Margin="0,0,8,0" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource ThemeSubText}"/>
+
+                                                <StackPanel Grid.Column="3" Orientation="Horizontal">
+                                                    <Button Width="20" Height="20" Tag="up" Click="TemplateRowButton_Click"
+                                                            Style="{StaticResource TplCheckBtn}"
+                                                            IsEnabled="{Binding CanUp}" ToolTip="{DynamicResource S.PatTpl.MoveUpTip}">
+                                                        <Path Data="M 5,1 L 9,6 L 1,6 Z" Fill="{DynamicResource ThemeSubText}"/>
+                                                    </Button>
+                                                    <Button Width="20" Height="20" Tag="down" Click="TemplateRowButton_Click"
+                                                            Style="{StaticResource TplCheckBtn}"
+                                                            IsEnabled="{Binding CanDown}" ToolTip="{DynamicResource S.PatTpl.MoveDownTip}">
+                                                        <Path Data="M 1,3 L 9,3 L 5,8 Z" Fill="{DynamicResource ThemeSubText}"/>
+                                                    </Button>
+                                                    <Button Width="20" Height="20" Tag="del" Click="TemplateRowButton_Click"
+                                                            Style="{StaticResource TplCheckBtn}"
+                                                            ToolTip="{DynamicResource S.PatTpl.RowDelTemplate}">
+                                                        <Grid Width="10" Height="10">
+                                                            <Ellipse Width="11" Height="11" Stroke="{DynamicResource ThemeSubText}"
+                                                                     StrokeThickness="1"/>
+                                                            <Path Data="M 3,3 L 7,7 M 7,3 L 3,7" Stroke="{DynamicResource ThemeSubText}"
+                                                                  StrokeThickness="1.2"/>
+                                                        </Grid>
+                                                    </Button>
+                                                    <Button Width="22" Height="22" Tag="toggle"
+                                                            Click="TemplateRowButton_Click"
+                                                            Style="{StaticResource TplCheckBtn}"
+                                                            ToolTip="{Binding ToggleTip}">
+                                                        <Grid Width="14" Height="14">
+                                                            <Border BorderBrush="{DynamicResource ThemeSubText}"
+                                                                    BorderThickness="1" CornerRadius="2"/>
+                                                            <Path x:Name="tick" Data="M 2,7 L 5.4,10.4 L 12,2.6"
+                                                                  Visibility="Collapsed"
+                                                                  Stroke="#FF4CAF50" StrokeThickness="1.7"
+                                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                        </Grid>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Enabled}" Value="True">
+                                                    <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+                        </Grid>
+
+                        <StackPanel Grid.Column="1">
+                            <Border Width="286" Height="200" BorderBrush="{DynamicResource ThemeBorder}"
+                                    BorderThickness="1" Background="#FF101418">
+                                <Image x:Name="imgThumb" Stretch="Uniform"/>
+                            </Border>
+
+                            <TextBlock x:Name="txtTplInfo" Margin="2,8,0,0" FontSize="11"
+                                       TextWrapping="Wrap" Foreground="{DynamicResource ThemeSubText}"/>
+
+                            <Button x:Name="btnEditTemplate" Height="32" Margin="0,10,0,0" FontSize="13"
+                                    Cursor="Hand" Content="{DynamicResource S.PatTpl.EditTemplate}"
+                                    Click="BtnEditTemplate_Click"
+                                    Background="{DynamicResource ThemePanelBg}"
+                                    Foreground="{DynamicResource ThemeText}"
+                                    BorderBrush="{DynamicResource ThemeAccent}"/>
+
+                            <Button x:Name="btnDelAll" Height="30" Margin="0,8,0,0" FontSize="12"
+                                    Cursor="Hand" Content="{DynamicResource S.PatTpl.DelAllTemplates}"
+                                    Click="BtnDelAllTemplates_Click"
+                                    Background="{DynamicResource ThemePanelBg}"
+                                    Foreground="{DynamicResource ThemeText}"
+                                    BorderBrush="{DynamicResource ThemeBorder}"/>
+
+                            <TextBlock Margin="2,12,0,0" FontSize="11" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource ThemeSubText}"
+                                       Text="{DynamicResource S.PatTpl.TemplatePageHint}"/>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <TabItem x:Name="tabRunParams" Header="{DynamicResource S.PatTpl.TabRun}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="14">
+                        <StackPanel>
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource S.PatTpl.MinScore}" Style="{StaticResource LabelCol}"/>
+                                <TextBox Grid.Column="1" x:Name="txtMinScore" Style="{StaticResource ParamBox}"/>
+                                <TextBlock Grid.Column="2" Text="{DynamicResource S.PatTpl.MaxMatch}" Style="{StaticResource LabelCol}" Margin="24,0,10,0"/>
+                                <TextBox Grid.Column="3" x:Name="txtMaxMatch" Style="{StaticResource ParamBox}"/>
+                            </Grid>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource S.PatTpl.AngleStart}" Style="{StaticResource LabelCol}"/>
+                                <TextBox Grid.Column="1" x:Name="txtAngleStart" Style="{StaticResource ParamBox}"/>
+                                <TextBlock Grid.Column="2" Text="{DynamicResource S.PatTpl.AngleEnd}" Style="{StaticResource LabelCol}" Margin="24,0,10,0"/>
+                                <TextBox Grid.Column="3" x:Name="txtAngleEnd" Style="{StaticResource ParamBox}"/>
+                            </Grid>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource S.PatTpl.MaxOverlap}" Style="{StaticResource LabelCol}"/>
+                                <TextBox Grid.Column="1" x:Name="txtMaxOverlap" Style="{StaticResource ParamBox}"/>
+                                <TextBlock Grid.Column="2" Text="%" VerticalAlignment="Center" Margin="6,0,0,0"
+                                           FontSize="12" Foreground="{DynamicResource ThemeSubText}"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Row="3" Padding="12,8" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+                <Grid>
+                    <TextBlock x:Name="txtBottomHint" Style="{StaticResource TplLabel}"
+                               Foreground="{DynamicResource ThemeSubText}"
+                               Text="{DynamicResource S.PatTpl.SaveOnlyHint}"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Width="88" Height="30" Margin="0,0,8,0" Content="{DynamicResource S.Common.Cancel}"
+                                Click="BtnCancel_Click" Cursor="Hand"
+                                Background="{DynamicResource ThemePanelBg}"
+                                Foreground="{DynamicResource ThemeText}"
+                                BorderBrush="{DynamicResource ThemeBorder}"/>
+                        <Button Width="88" Height="30" Content="{DynamicResource S.Common.Ok}"
+                                Click="BtnOk_Click" Cursor="Hand"
+                                Background="{DynamicResource ThemePanelBg}"
+                                Foreground="{DynamicResource ThemeText}"
+                                BorderBrush="{DynamicResource ThemeAccent}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

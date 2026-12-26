@@ -1,0 +1,104 @@
+﻿<Window x:Class="SmartAOI.Views.MovePinDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SmartAOI.Core.Controls"
+        Title="{DynamicResource S.PinMove.Title}"
+        Width="420" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ShowInTaskbar="False"
+        Background="{DynamicResource ThemeBg}"
+        Foreground="{DynamicResource ThemeText}">
+
+    <Window.Resources>
+        <Style x:Key="MoveLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="MoveBox" TargetType="TextBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource ThemePanelBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+        </Style>
+        <Style x:Key="MoveScopeRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <controls:TitleBarControl Grid.Row="0" x:Name="titleBar" TitleIcon="✥"
+                                      Title="{DynamicResource S.PinMove.Title}"/>
+
+            <StackPanel Grid.Row="1" Margin="22,16,22,10">
+                <TextBlock x:Name="txtSummary" FontSize="12" Foreground="{DynamicResource ThemeSubText}"
+                           Margin="0,0,0,12" TextWrapping="Wrap"/>
+
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{DynamicResource S.PinMove.DeltaX}" Style="{StaticResource MoveLabel}"/>
+                    <TextBox Grid.Column="1" x:Name="txtDx" Style="{StaticResource MoveBox}"/>
+                    <TextBlock Grid.Column="3" Text="{DynamicResource S.PinMove.DeltaY}" Style="{StaticResource MoveLabel}"/>
+                    <TextBox Grid.Column="4" x:Name="txtDy" Style="{StaticResource MoveBox}"/>
+                </Grid>
+
+                <TextBlock Text="{DynamicResource S.PinMove.ScopeHeader}" FontSize="12"
+                           Foreground="{DynamicResource ThemeSubText}" Margin="0,0,0,6"/>
+                <Border Background="{DynamicResource ThemePanelBg}" BorderBrush="{DynamicResource ThemeBorder}"
+                        BorderThickness="1" CornerRadius="4" Padding="14,8">
+                    <StackPanel>
+                        <RadioButton x:Name="rbSelected" GroupName="MoveScope" IsChecked="True"
+                                     Content="{DynamicResource S.PinMove.ScopeSelected}"
+                                     Style="{StaticResource MoveScopeRadio}"/>
+                        <RadioButton x:Name="rbSameMaterial" GroupName="MoveScope"
+                                     Content="{DynamicResource S.PinMove.ScopeSameMaterial}"
+                                     Style="{StaticResource MoveScopeRadio}"/>
+                        <RadioButton x:Name="rbAllPins" GroupName="MoveScope"
+                                     Content="{DynamicResource S.PinMove.ScopeAllPins}"
+                                     Style="{StaticResource MoveScopeRadio}"/>
+                        <RadioButton x:Name="rbAllWithMark" GroupName="MoveScope"
+                                     Content="{DynamicResource S.PinMove.ScopeAllWithMark}"
+                                     Style="{StaticResource MoveScopeRadio}"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="txtError" Foreground="#FFE05252" FontSize="12"
+                           Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+            </StackPanel>
+
+            <Border Grid.Row="2" Padding="22,12" Background="{DynamicResource ThemeBg}"
+                    BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{DynamicResource S.Common.Cancel}" Width="92" Height="32" Margin="0,0,10,0"
+                            Style="{StaticResource CommonRadiusButtonStyle}" Click="BtnCancel_Click"/>
+                    <Button Content="{DynamicResource S.Common.Ok}" Width="104" Height="32"
+                            Style="{StaticResource CommonRadiusButtonStyle}" Click="BtnOk_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

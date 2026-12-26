@@ -1,0 +1,159 @@
+﻿<Window x:Class="SmartAOI.Views.LightControlWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SmartAOI.Core.Controls"
+        Title="{DynamicResource S.Light.Title}" Height="450" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        MinHeight="440" MinWidth="520"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="{DynamicResource ThemeBg}"
+        Foreground="{DynamicResource ThemeText}">
+
+    <Border Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <controls:TitleBarControl Grid.Row="0" Title="{DynamicResource S.Light.Title}" TitleIcon="&#128161;"/>
+
+            <StackPanel Grid.Row="1" Margin="20">
+
+                    <TextBlock Text="{DynamicResource S.Light.Header}" Foreground="{DynamicResource ThemeText}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Border BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1" CornerRadius="6" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource S.Light.Hint}"
+                                       Foreground="{DynamicResource ThemeSubText}" FontSize="11" Margin="0,0,0,4"/>
+
+                            <Grid x:Name="ChRow1" Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"
+                                          IsChecked="{Binding LightOn1, UpdateSourceTrigger=PropertyChanged}"
+                                          Foreground="{DynamicResource ThemeText}"/>
+                                <TextBlock Text="{DynamicResource S.Light.Lower}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Margin="0,0,12,0" Foreground="{DynamicResource ThemeText}"/>
+                                <Slider Grid.Column="2" Minimum="0" Maximum="255" VerticalAlignment="Center"
+                                        Value="{Binding Channel1, UpdateSourceTrigger=PropertyChanged}"
+                                        IsMoveToPointEnabled="True"/>
+                                <TextBox Grid.Column="3" Margin="12,0,0,0"
+                                         Text="{Binding Channel1, UpdateSourceTrigger=PropertyChanged}"
+                                         TextAlignment="Center" Height="26"
+                                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                                         Background="{DynamicResource ThemePanelBg}"
+                                         Foreground="{DynamicResource ThemeText}"
+                                         BorderBrush="{DynamicResource ThemeBorder}"/>
+                            </Grid>
+
+                            <Grid x:Name="ChRow2" Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"
+                                          IsChecked="{Binding LightOn2, UpdateSourceTrigger=PropertyChanged}"
+                                          Foreground="{DynamicResource ThemeText}"/>
+                                <TextBlock Text="{DynamicResource S.Light.Upper}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Margin="0,0,12,0" Foreground="{DynamicResource ThemeText}"/>
+                                <Slider Grid.Column="2" Minimum="0" Maximum="255" VerticalAlignment="Center"
+                                        Value="{Binding Channel2, UpdateSourceTrigger=PropertyChanged}"
+                                        IsMoveToPointEnabled="True"/>
+                                <TextBox Grid.Column="3" Margin="12,0,0,0"
+                                         Text="{Binding Channel2, UpdateSourceTrigger=PropertyChanged}"
+                                         TextAlignment="Center" Height="26"
+                                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                                         Background="{DynamicResource ThemePanelBg}"
+                                         Foreground="{DynamicResource ThemeText}"
+                                         BorderBrush="{DynamicResource ThemeBorder}"/>
+                            </Grid>
+
+                            <Grid Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{DynamicResource S.Light.Exposure}" Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Margin="0,0,12,0" Foreground="{DynamicResource ThemeText}"/>
+                                <Slider Grid.Column="1" Minimum="0" Maximum="30000" VerticalAlignment="Center"
+                                        Value="{Binding ExposureValue, UpdateSourceTrigger=PropertyChanged}"
+                                        IsMoveToPointEnabled="True"/>
+                                <TextBox Grid.Column="2" Margin="12,0,0,0"
+                                         Text="{Binding ExposureValue, UpdateSourceTrigger=PropertyChanged}"
+                                         TextAlignment="Center" Height="26"
+                                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                                         Background="{DynamicResource ThemePanelBg}"
+                                         Foreground="{DynamicResource ThemeText}"
+                                         BorderBrush="{DynamicResource ThemeBorder}"/>
+                            </Grid>
+
+                            <Grid x:Name="ChRow3" Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"
+                                          IsChecked="{Binding LightOn3, UpdateSourceTrigger=PropertyChanged}"
+                                          Foreground="{DynamicResource ThemeText}"/>
+                                <TextBlock Text="{DynamicResource S.Light.Channel3}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Margin="0,0,12,0" Foreground="{DynamicResource ThemeText}"/>
+                                <Slider Grid.Column="2" Minimum="0" Maximum="255" VerticalAlignment="Center"
+                                        Value="{Binding Channel3, UpdateSourceTrigger=PropertyChanged}"
+                                        IsMoveToPointEnabled="True"/>
+                                <TextBox Grid.Column="3" Margin="12,0,0,0"
+                                         Text="{Binding Channel3, UpdateSourceTrigger=PropertyChanged}"
+                                         TextAlignment="Center" Height="26"
+                                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                                         Background="{DynamicResource ThemePanelBg}"
+                                         Foreground="{DynamicResource ThemeText}"
+                                         BorderBrush="{DynamicResource ThemeBorder}"/>
+                            </Grid>
+
+                            <Grid x:Name="ChRow4" Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"
+                                          IsChecked="{Binding LightOn4, UpdateSourceTrigger=PropertyChanged}"
+                                          Foreground="{DynamicResource ThemeText}"/>
+                                <TextBlock Text="{DynamicResource S.Light.Channel4}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                           Margin="0,0,12,0" Foreground="{DynamicResource ThemeText}"/>
+                                <Slider Grid.Column="2" Minimum="0" Maximum="255" VerticalAlignment="Center"
+                                        Value="{Binding Channel4, UpdateSourceTrigger=PropertyChanged}"
+                                        IsMoveToPointEnabled="True"/>
+                                <TextBox Grid.Column="3" Margin="12,0,0,0"
+                                         Text="{Binding Channel4, UpdateSourceTrigger=PropertyChanged}"
+                                         TextAlignment="Center" Height="26"
+                                         PreviewTextInput="NumberOnly_PreviewTextInput"
+                                         Background="{DynamicResource ThemePanelBg}"
+                                         Foreground="{DynamicResource ThemeText}"
+                                         BorderBrush="{DynamicResource ThemeBorder}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+            </StackPanel>
+
+            <Border Grid.Row="2" Padding="20,12" Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{DynamicResource S.Common.Ok}" Style="{StaticResource CommonRadiusButtonStyle}" Click="BtnOk_Click" Margin="0,0,10,0"/>
+                    <Button Content="{DynamicResource S.Common.Cancel}" Style="{StaticResource CommonRadiusButtonStyle}" Click="BtnCancel_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

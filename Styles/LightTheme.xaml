@@ -1,0 +1,95 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="CommonStyles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="ThemeBg" Color="#ffffff"/>
+    <SolidColorBrush x:Key="ThemeTitleBg" Color="#F1F3F6"/>
+    <SolidColorBrush x:Key="ThemePanelBg" Color="#F7F8FA"/>
+    <SolidColorBrush x:Key="ThemePanel1Bg" Color="#EDF0F3"/>
+
+    <SolidColorBrush x:Key="ThemeImageAreaBg" Color="#FF000000"/>
+
+    <SolidColorBrush x:Key="ThemeBorder" Color="#D3DAE3"/>
+    <SolidColorBrush x:Key="ThemeSubBorder" Color="#8b8b8b"/>
+    <SolidColorBrush x:Key="ThemeText" Color="#1B2430"/>
+    <SolidColorBrush x:Key="ThemeTextSecondary" Color="#48525F"/>
+    
+    <SolidColorBrush x:Key="ThemeSubText" Color="#6B7684"/>
+    
+    <SolidColorBrush x:Key="ThemeHover" Color="#E3E8EE"/>
+    <SolidColorBrush x:Key="ThemeActive" Color="#185FA5"/>
+ 
+    <SolidColorBrush x:Key="ThemeNavSelBg" Color="#E7EBF0"/>
+    <SolidColorBrush x:Key="ThemeNavSelFg" Color="#14181D"/>
+    <SolidColorBrush x:Key="ThemeNavHoverBg" Color="#F0F2F5"/>
+    
+    <SolidColorBrush x:Key="ThemeContentBg" Color="#F1F3F6"/>
+    <SolidColorBrush x:Key="ThemeCardBg" Color="#FFFFFFFF"/>
+    
+    <SolidColorBrush x:Key="ThemeNavBg" Color="#F1F3F6"/>
+    
+    <SolidColorBrush x:Key="ThemeItemHoverBg" Color="#EDF0F4"/>
+ 
+    <SolidColorBrush x:Key="PrimaryBtnBg" Color="#1B2430"/>
+    <SolidColorBrush x:Key="PrimaryBtnFg" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="PrimaryBtnHoverBg" Color="#000000"/>
+    <SolidColorBrush x:Key="SecondaryBtnBg" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="SecondaryBtnFg" Color="#1B2430"/>
+    
+    <SolidColorBrush x:Key="SecondaryBtnBorder" Color="#C7CDD5"/>
+    <SolidColorBrush x:Key="SecondaryBtnHoverBg" Color="#F2F4F7"/>
+    <SolidColorBrush x:Key="ThemeInputBg" Color="#FFFFFFFF"/>
+ 
+    <SolidColorBrush x:Key="ThemeInputBorder" Color="#8C97A3"/>
+
+    <SolidColorBrush x:Key="MWPage" Color="#DEE4EB"/>
+    <SolidColorBrush x:Key="MWCard" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="MWCardAlt" Color="#F6F8FA"/>
+    <SolidColorBrush x:Key="MWHead" Color="#E9EDF2"/>
+    <SolidColorBrush x:Key="MWLine" Color="#C2CBD6"/>
+    <SolidColorBrush x:Key="MWLineSoft" Color="#D8DFE7"/>
+    <SolidColorBrush x:Key="MWText" Color="#1B2430"/>
+    <SolidColorBrush x:Key="MWTextSub" Color="#48525F"/>
+    <SolidColorBrush x:Key="MWTextMuted" Color="#5A6472"/>
+    <SolidColorBrush x:Key="MWAccent" Color="#185FA5"/>
+    <SolidColorBrush x:Key="MWAccentSoft" Color="#E3EEFA"/>
+    <SolidColorBrush x:Key="MWOk" Color="#0F7A55"/>
+    <SolidColorBrush x:Key="MWNg" Color="#C62828"/>
+    <SolidColorBrush x:Key="MWWarn" Color="#9A4B00"/>
+    <SolidColorBrush x:Key="MWImageFrame" Color="#C9D2DC"/>
+    <SolidColorBrush x:Key="MWStatusBg" Color="#DEE4EB"/>
+
+    <SolidColorBrush x:Key="ThemeButton" Color="#F2F4F6"/>
+    <SolidColorBrush x:Key="ThemeButtonBorder" Color="#CBD4DE"/>
+    <SolidColorBrush x:Key="ThemeBottomStatus" Color="#E7EBF0"/>
+    <SolidColorBrush x:Key="ContrastTextBrush" Color="#000000"/>
+
+    <SolidColorBrush x:Key="StatusRunning" Color="#FF0F7A55"/>
+    <SolidColorBrush x:Key="StatusIdle" Color="#FF9AA5B1"/>
+    <SolidColorBrush x:Key="StatusAlarm" Color="#FFC62828"/>
+    <SolidColorBrush x:Key="StatusWarning" Color="#FF9A4B00"/>
+    <SolidColorBrush x:Key="StatusSuccess" Color="#FF0F7A55"/>
+    <SolidColorBrush x:Key="StatusError" Color="#FFC62828"/>
+
+    <SolidColorBrush x:Key="ThemeDataGridHead" Color="#EDF0F3"/>
+    <SolidColorBrush x:Key="ThemeDataGridRow1" Color="#F7F8FA"/>
+    <SolidColorBrush x:Key="ThemeDataGridRow2" Color="#FFFFFF"/>
+    
+    <LinearGradientBrush x:Key="ThemeGradientBg" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#f0f0f0" Offset="0"/>
+        <GradientStop Color="#eeeeee" Offset="0.5"/>
+        <GradientStop Color="#f0f0f0" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BlueGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FF007ACC" Offset="0"/>
+        <GradientStop Color="#FF005A9E" Offset="1"/>
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="GlowEffect" Color="#FF007ACC" BlurRadius="10" ShadowDepth="0" Opacity="0.3"/>
+    <DropShadowEffect x:Key="CardShadow" Color="#FF000000" BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+
+</ResourceDictionary>

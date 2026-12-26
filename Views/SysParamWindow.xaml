@@ -1,0 +1,761 @@
+﻿<Window x:Class="SmartAOI.Views.SysParamWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SmartAOI.Core.Controls"
+        Title="{DynamicResource S.SysParam.Title}" Height="800" Width="1120"
+        FontFamily="Microsoft YaHei UI, Microsoft YaHei, Segoe UI"
+        TextOptions.TextFormattingMode="Display"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="{DynamicResource ThemeBg}"
+        Foreground="{DynamicResource ThemeText}">
+
+    <Window.Resources>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <Style x:Key="NavGroupStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSubText}"/>
+            <Setter Property="Margin" Value="14,16,0,6"/>
+        </Style>
+
+        <Style x:Key="NavItemStyle" TargetType="RadioButton">
+ 
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="0,2"/>
+ 
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="8">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource ThemeNavHoverBg}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource ThemeNavSelBg}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeNavSelFg}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecTitleStyle" TargetType="TextBlock">
+ 
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSubText}"/>
+            <Setter Property="Margin" Value="6,20,0,8"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+
+        <Style x:Key="RowTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <Style x:Key="RowDescStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSubText}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+
+        <Style x:Key="ValueBoxStyle" TargetType="TextBox">
+            <Setter Property="Width" Value="110"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeInputBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource ThemeText}"/>
+ 
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeInputBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                      HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource ThemeSubText}"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource ThemeActive}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SwitchStyle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="track" Width="40" Height="22" CornerRadius="11" Background="#FFCCCCCC">
+                            <Ellipse x:Name="knob" Width="18" Height="18" Fill="White"
+                                     HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="track" Property="Background" Value="#FF22CBA8"/>
+                                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="knob" Property="Margin" Value="0,0,2,0"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="track" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ConnectButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="86"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="StatusTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="MiniBtnStyle" TargetType="Button">
+            <Setter Property="Width" Value="26"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondary}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorder}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource ThemeNavHoverBg}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="ColorItemTemplate">
+            <TextBlock Text="{Binding Display}"/>
+        </DataTemplate>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ThemeCardBg}"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+
+        <Style TargetType="controls:LabeledTextBox" x:Key="UniformLabelStyle">
+            <Setter Property="Margin" Value="6,6"/>
+            <Setter Property="TextBoxWidth" Value="100"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Border Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <controls:TitleBarControl Grid.Row="0" Title="{DynamicResource S.SysParam.Title}" TitleIcon="⚙️"/>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{DynamicResource ThemeNavBg}"
+                        BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,1,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="8,10,8,10">
+
+                            <TextBlock Text="{DynamicResource S.SysParam.NavGroup.Basic}" Style="{StaticResource NavGroupStyle}"/>
+
+                            <RadioButton x:Name="navParams" GroupName="SysNav" IsChecked="True" Style="{StaticResource NavItemStyle}">
+                                <Grid Height="24" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,2,0,0"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                    <TextBlock Text="{DynamicResource S.SysParam.Nav.Params}" Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
+
+                            <RadioButton x:Name="navInspect" GroupName="SysNav" Style="{StaticResource NavItemStyle}">
+                                <Grid Height="24" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,2,0,0"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                    <TextBlock Text="{DynamicResource S.SysParam.Nav.Inspect}" Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
+
+                            <RadioButton x:Name="navPersonal" GroupName="SysNav" Style="{StaticResource NavItemStyle}">
+                                <Grid Height="24" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE790;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,2,0,0"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                    <TextBlock Text="{DynamicResource S.SysParam.Nav.Personal}" Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.NavGroup.System}" Style="{StaticResource NavGroupStyle}"/>
+
+                            <RadioButton x:Name="navConn" GroupName="SysNav" Style="{StaticResource NavItemStyle}">
+                                <Grid Height="24" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE71B;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,2,0,0"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                    <TextBlock Text="{DynamicResource S.SysParam.Nav.Connection}" Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
+
+                            <RadioButton x:Name="navTimeout" GroupName="SysNav" Style="{StaticResource NavItemStyle}">
+                                <Grid Height="24" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE916;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,2,0,0"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                    <TextBlock Text="{DynamicResource S.SysParam.Nav.Timeout}" Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
+
+                            <RadioButton x:Name="navFeature" GroupName="SysNav" Style="{StaticResource NavItemStyle}">
+                                <Grid Height="24" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,2,0,0"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                    <TextBlock Text="{DynamicResource S.SysParam.Nav.Feature}" Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
+
+                            <RadioButton x:Name="navOther" GroupName="SysNav" Style="{StaticResource NavItemStyle}">
+                                <Grid Height="24" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="38"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE712;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,2,0,0"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                                    <TextBlock Text="{DynamicResource S.SysParam.Nav.Other}" Grid.Column="1" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <Grid Grid.Column="1">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsChecked, ElementName=navParams, Converter={StaticResource BoolToVis}}"
+                                  Background="{DynamicResource ThemeContentBg}">
+                        <StackPanel Margin="32,4,32,28">
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.NewProjectDefaults}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.DefaultBoardFocus}" Text="{Binding DefaultBoardFocus}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.DefaultBoardFocusTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.DefaultExposure}" Text="{Binding CameraExposureTime}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.DefaultExposureTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.DefaultLowerLight}" Text="{Binding DefaultLowerLight}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.DefaultLightTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.DefaultUpperLight}" Text="{Binding DefaultUpperLight}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.DefaultLightTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.DefaultLightCh3}" Text="{Binding DefaultLightCh3}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.DefaultLightTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.DefaultLightCh4}" Text="{Binding DefaultLightCh4}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.DefaultLightTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.MaxOverlap}" Text="{Binding MaxOverlap}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.MaxOverlapTip}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.NewMaterialDefaults}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.DefaultPinFocus}" Text="{Binding DefaultPinFocus}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.DefaultPinFocusTip}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Camera2D}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.ResolutionW}" Text="{Binding CameraResolutionW}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.ResolutionH}" Text="{Binding CameraResolutionH}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.PixelEquivalentX}" Text="{Binding CameraPixelEquivalentUm}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.PixelEquivalentXTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.PixelEquivalentY}" Text="{Binding CameraPixelEquivalentYUm}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.PixelEquivalentYTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.LeftBound}" Text="{Binding EffAreaLeftShrink}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.LeftBoundTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.RightBound}" Text="{Binding EffAreaRightShrink}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.LeftBoundTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TopBound}" Text="{Binding EffAreaTopShrink}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.TopBoundTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.BottomBound}" Text="{Binding EffAreaBottomShrink}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.BottomBoundTip}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Camera3D}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.Common.Camera3DOffsetX}" Text="{Binding Camera3DOffsetX}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.Common.Camera3DOffsetY}" Text="{Binding Camera3DOffsetY}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.SensorFovW}" Text="{Binding DepthMapWidthPx}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.SensorFovH}" Text="{Binding DepthMapHeightPx}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.Scan3DTravel}" Text="{Binding Scan3DStroke}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.Scan3DSpeed}" Text="{Binding Scan3DSpeed}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Motion}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.HMaxPos}" Text="{Binding HAxisMaxPosition}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.StandbyX}" Text="{Binding StandbyX}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.StandbyY}" Text="{Binding StandbyY}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.StandbyZ}" Text="{Binding StandbyZ}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Light}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.LightChannels}" Text="{Binding LightSourceChannelCount}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Calib}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="5">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.BottomRightX}" Text="{Binding RightBottomX}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.BottomRightY}" Text="{Binding RightBottomY}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.PixelEquiv3DX}" Text="{Binding PixelEquivalent3DX}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.PixelEquiv3DXTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.PixelEquiv3DY}" Text="{Binding PixelEquivalent3DY}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.PixelEquiv3DYTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.Box3DOffsetX}" Text="{Binding Blob3DOffsetX}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.Box3DOffsetXTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.Box3DOffsetY}" Text="{Binding Blob3DOffsetY}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.Box3DOffsetYTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.StitchX}" Text="{Binding GrabOffsetX}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.StitchY}" Text="{Binding GrabOffsetY}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsChecked, ElementName=navInspect, Converter={StaticResource BoolToVis}}"
+                                  Background="{DynamicResource ThemeContentBg}">
+                        <StackPanel Margin="32,4,32,28">
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.Judge}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.FlowCount}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.RescanCount}" Text="{Binding BoardRescanMaxRetry}" Mode="Top" Style="{StaticResource UniformLabelStyle}"
+                                                         ToolTip="{DynamicResource S.SysParam.RescanCountTip}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.PrecisionRepeats}" Text="{Binding PrecisionRepeatCount}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.VisionAlgo}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel Margin="4,2">
+                                    <Grid MinHeight="46">
+                                        <TextBlock Text="{DynamicResource S.VisionParam.OverrideEnable}" Style="{StaticResource RowTitleStyle}"/>
+                                        <CheckBox IsChecked="{Binding CircleOverrideEnable}" Style="{StaticResource SwitchStyle}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <UniformGrid Columns="4" Margin="0,2,0,2">
+                                        <controls:LabeledTextBox LabelText="{DynamicResource S.VisionParam.EdgeThresh}" Text="{Binding CircleEdgeThresh}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                        <StackPanel Margin="6,6">
+                                            <TextBlock Text="{DynamicResource S.VisionParam.EdgePolarity}" FontSize="13" Foreground="{DynamicResource ThemeText}" Margin="0,0,0,4"/>
+                                            <ComboBox SelectedIndex="{Binding CircleEdgePolarityIndex}" Width="150" HorizontalAlignment="Left" Style="{StaticResource ParamComboBoxStyle}">
+                                                <ComboBoxItem Content="{DynamicResource S.VisionParam.PolarityDarkToLight}"/>
+                                                <ComboBoxItem Content="{DynamicResource S.VisionParam.PolarityLightToDark}"/>
+                                                <ComboBoxItem Content="{DynamicResource S.VisionParam.PolarityBoth}"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <controls:LabeledTextBox LabelText="{DynamicResource S.VisionParam.EdgeKernel}" Text="{Binding CircleEdgeWidth}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                        <controls:LabeledTextBox LabelText="{DynamicResource S.VisionParam.ProLength}" Text="{Binding CircleProLength}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                        <controls:LabeledTextBox LabelText="{DynamicResource S.VisionParam.CaliperCount}" Text="{Binding CircleRadNum}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                        <StackPanel Margin="6,6">
+                                            <TextBlock Text="{DynamicResource S.VisionParam.FitMethod}" FontSize="13" Foreground="{DynamicResource ThemeText}" Margin="0,0,0,4"/>
+                                            <ComboBox SelectedIndex="{Binding CircleFitFunIndex}" Width="150" HorizontalAlignment="Left" Style="{StaticResource ParamComboBoxStyle}">
+                                                <ComboBoxItem Content="{DynamicResource S.VisionParam.FitLs}"/>
+                                                <ComboBoxItem Content="{DynamicResource S.VisionParam.FitHuber}"/>
+                                                <ComboBoxItem Content="{DynamicResource S.VisionParam.FitTukey}"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <controls:LabeledTextBox LabelText="{DynamicResource S.VisionParam.RejectDist}" Text="{Binding CircleRejectDist}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                        <controls:LabeledTextBox LabelText="{DynamicResource S.VisionParam.RejectNum}" Text="{Binding CircleRejectNum}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsChecked, ElementName=navPersonal, Converter={StaticResource BoolToVis}}"
+                                  Background="{DynamicResource ThemeContentBg}">
+                        <StackPanel Margin="32,4,32,28">
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Interface}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel Margin="4,4">
+
+                                    <Grid MinHeight="64">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                            <TextBlock Text="{DynamicResource S.SysParam.Personal.Lang}" Style="{StaticResource RowTitleStyle}"/>
+                                            <TextBlock Text="{DynamicResource S.SysParam.Personal.LangDesc}" Style="{StaticResource RowDescStyle}" MaxWidth="560" HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                        
+                                        <ComboBox Grid.Column="1" Width="180" VerticalAlignment="Center"
+                                                  ItemsSource="{Binding LanguageOptions}"
+                                                  SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                                  Style="{StaticResource ParamComboBoxStyle}"/>
+                                    </Grid>
+
+                                    <Grid MinHeight="64">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                            <TextBlock Text="{DynamicResource S.SysParam.Personal.Theme}" Style="{StaticResource RowTitleStyle}"/>
+                                            <TextBlock Text="{DynamicResource S.SysParam.Personal.ThemeDesc}" Style="{StaticResource RowDescStyle}" MaxWidth="560" HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="{DynamicResource S.SysParam.Personal.ThemeBtn}"
+                                                Style="{StaticResource CommonRadiusButtonStyle}" MinWidth="180" VerticalAlignment="Center"
+                                                Click="BtnTheme_Click"/>
+                                    </Grid>
+
+                                    <Grid MinHeight="64">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                            <TextBlock Text="{DynamicResource S.SysParam.Personal.MachineAxes}" Style="{StaticResource RowTitleStyle}"/>
+                                            <TextBlock Text="{DynamicResource S.SysParam.Personal.MachineAxesDesc}" Style="{StaticResource RowDescStyle}" MaxWidth="560" HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding ShowMachineAxes}" Style="{StaticResource SwitchStyle}"
+                                                  HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsChecked, ElementName=navConn, Converter={StaticResource BoolToVis}}"
+                                  Background="{DynamicResource ThemeContentBg}">
+                        <StackPanel Margin="32,4,32,28">
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Motion}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                <Grid Margin="4,6,4,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:LabeledTextBox Grid.Column="0" LabelText="{DynamicResource S.SysParam.Channel}" Text="{Binding SelectedChannel}"
+                                                         IsEnabled="{Binding IsLinkControlsEnabled}" Mode="Left" Margin="0,0,20,0"/>
+                                <controls:LabeledTextBox Grid.Column="1" LabelText="{DynamicResource S.SysParam.SpeedFactor}" Text="{Binding SelectedSpeedFactor}"
+                                                         IsEnabled="{Binding IsLinkControlsEnabled}" Mode="Left" Margin="0,0,20,0"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="9" Height="9" Fill="{Binding LinkTextColor}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding LinkStatusText}" Style="{StaticResource StatusTextStyle}" Foreground="{Binding LinkTextColor}"/>
+                                </StackPanel>
+                                <Button Grid.Column="3" Content="{Binding LinkButtonText}" Background="{Binding LinkButtonColor}"
+                                        Foreground="White" Style="{StaticResource ConnectButtonStyle}"
+                                        Click="BtnTestLink_Click"/>
+                            </Grid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sec.Light}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                <Grid Margin="4,6,4,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:LabeledTextBox Grid.Column="0" LabelText="{DynamicResource S.SysParam.Channel}" Text="{Binding LightSourceChannel}"
+                                                         IsEnabled="{Binding IsLightControlsEnabled}" Mode="Left" Margin="0,0,20,0"/>
+                                <controls:LabeledTextBox Grid.Column="1" LabelText="{DynamicResource S.SysParam.SpeedFactor}" Text="{Binding LightSourceSpeedFactor}"
+                                                         IsEnabled="{Binding IsLightControlsEnabled}" Mode="Left" Margin="0,0,20,0"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="9" Height="9" Fill="{Binding LightTextColor}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding LightStatusText}" Style="{StaticResource StatusTextStyle}" Foreground="{Binding LightTextColor}"/>
+                                </StackPanel>
+                                <Button Grid.Column="3" Content="{Binding LightButtonText}" Background="{Binding LightButtonColor}"
+                                        Foreground="White" Style="{StaticResource ConnectButtonStyle}"
+                                        Click="BtnTestLight_Click"/>
+                            </Grid>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsChecked, ElementName=navTimeout, Converter={StaticResource BoolToVis}}"
+                                  Background="{DynamicResource ThemeContentBg}">
+                        <StackPanel Margin="32,4,32,28">
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.Comm}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutGrab}" Text="{Binding GrabTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutWaitFlowSave}" Text="{Binding WaitForFlowSaveTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutWait3D}" Text="{Binding Wait3DResultTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutScan3D}" Text="{Binding Scan3DTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutRetry3D}" Text="{Binding Scan3DRetryTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.Timeout3DTrigger}" Text="{Binding Camera3DTriggerTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.MotionTimeout}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutDetectCenter}" Text="{Binding MoveToCenterTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutScanStart}" Text="{Binding MoveToScanStartTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutAdjustWidth}" Text="{Binding AdjustRailWidthTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutFocus}" Text="{Binding MoveZTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutHoming}" Text="{Binding AxisHomeTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.ActionDelay}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.SavePathDelay}" Text="{Binding SetFlowSavePathDelay}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.InPosCaptureDelay}" Text="{Binding PositionSnapshotDelay}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.UnloadStopRiseDelay}" Text="{Binding MaterialDischargeBlockDelay}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.UnloadTimeoutAlarmDelay}" Text="{Binding MaterialDischargeTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                            </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.Conveyor}" Style="{StaticResource SecTitleStyle}"/>
+                            <Border Style="{StaticResource CardStyle}">
+                            <UniformGrid Columns="4">
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutSendEntrance}" Text="{Binding ConveyorToEntryTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.BoardSettleDelay}" Text="{Binding ConveyorBoardStableMs}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.ConveyorToBoardDelay}" Text="{Binding ConveyorToBoardDelayMs}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutWaitInPos}" Text="{Binding ConveyorWaitBoardTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutSendExit}" Text="{Binding ConveyorToExitTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutExitAntiJam}" Text="{Binding ContinuousOutletClearTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.TimeoutEntranceWait}" Text="{Binding ContinuousEntryWaitTimeout}" Mode="Top" Style="{StaticResource UniformLabelStyle}"/>
+                                <controls:LabeledTextBox LabelText="{DynamicResource S.SysParam.ConveyorSpeedPercent}" Text="{Binding ConveyorSpeedPercent}" Mode="Top" Style="{StaticResource UniformLabelStyle}" ToolTip="{DynamicResource S.SysParam.ConveyorSpeedPercentTip}"/>
+                            </UniformGrid>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsChecked, ElementName=navFeature, Converter={StaticResource BoolToVis}}"
+                                  Background="{DynamicResource ThemeContentBg}">
+                        <StackPanel Margin="32,4,32,28">
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.DetectFeature}" Style="{StaticResource SecTitleStyle}"/>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel Margin="4,2">
+                                    <Grid MinHeight="46">
+                                        <TextBlock Text="{DynamicResource S.SysParam.EnableBarcode}" Style="{StaticResource RowTitleStyle}"/>
+                                        <CheckBox IsChecked="{Binding EnableScanner}" Style="{StaticResource SwitchStyle}"
+                                                  HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <Grid MinHeight="46">
+                                        <TextBlock Text="{DynamicResource S.SysParam.EnableMark}" Style="{StaticResource RowTitleStyle}"/>
+                                        <CheckBox IsChecked="{Binding EnableMark}" Style="{StaticResource SwitchStyle}"
+                                                  HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource S.SysParam.Sub.AlarmSafety}" Style="{StaticResource SecTitleStyle}"/>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel Margin="4,2">
+                                    <Grid MinHeight="46">
+                                        <TextBlock Text="{DynamicResource S.SysParam.EnableAlarm}" Style="{StaticResource RowTitleStyle}"/>
+                                        <CheckBox IsChecked="{Binding EnableAlarm}" Style="{StaticResource SwitchStyle}"
+                                                  HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <Grid MinHeight="46">
+                                        <TextBlock Text="{DynamicResource S.SysParam.EnableDoorAlarm}" Style="{StaticResource RowTitleStyle}"/>
+                                        <CheckBox IsChecked="{Binding EnableSafetyDoorAlarm}" Style="{StaticResource SwitchStyle}"
+                                                  HorizontalAlignment="Right"/>
+                                    </Grid>
+                                    <Grid MinHeight="46">
+                                        <TextBlock Text="{DynamicResource S.SysParam.EnableLightCurtainAlarm}" Style="{StaticResource RowTitleStyle}"/>
+                                        <CheckBox IsChecked="{Binding EnableLightCurtainAlarm}" Style="{StaticResource SwitchStyle}"
+                                                  HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Visibility="{Binding IsChecked, ElementName=navOther, Converter={StaticResource BoolToVis}}"
+                                  Background="{DynamicResource ThemeContentBg}">
+                        <StackPanel Margin="32,4,32,28">
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel Margin="4,4">
+                                    <Grid MinHeight="56">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                            <TextBlock Text="{DynamicResource S.SysParam.TileQualityShort}" Style="{StaticResource RowTitleStyle}"
+                                                       ToolTip="{DynamicResource S.SysParam.TileQualityTip}"/>
+                                            <TextBlock Text="{DynamicResource S.SysParam.TileQualityDesc}" Style="{StaticResource RowDescStyle}"/>
+                                        </StackPanel>
+                                        <ComboBox Grid.Column="1" ItemsSource="{Binding TileQualityOptions}"
+                                                  SelectedItem="{Binding SelectedTileQuality}"
+                                                  DisplayMemberPath="DisplayText"
+                                                  Style="{StaticResource ParamComboBoxStyle}"
+                                                  Width="110" VerticalAlignment="Center"
+                                                  ToolTip="{DynamicResource S.SysParam.TileQualityTip}"/>
+                                    </Grid>
+
+                                    <Grid MinHeight="56">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                            <TextBlock Text="{DynamicResource S.SysParam.TileParallelismShort}" Style="{StaticResource RowTitleStyle}"
+                                                       ToolTip="{DynamicResource S.SysParam.TileParallelismTip}"/>
+                                            <TextBlock Text="{DynamicResource S.SysParam.TileParallelismDesc}" Style="{StaticResource RowDescStyle}"/>
+                                        </StackPanel>
+                                        <ComboBox Grid.Column="1" ItemsSource="{Binding BatchDecodeParallelismOptions}"
+                                                  SelectedItem="{Binding BatchDecodeMaxParallelism}"
+                                                  Style="{StaticResource ParamComboBoxStyle}"
+                                                  Width="110" VerticalAlignment="Center"
+                                                  ToolTip="{DynamicResource S.SysParam.TileParallelismTip2}"/>
+                                    </Grid>
+
+                                    <Grid MinHeight="56">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                            <TextBlock Text="{DynamicResource S.SysParam.IoPollInterval}" Style="{StaticResource RowTitleStyle}"/>
+                                            <TextBlock Text="{DynamicResource S.SysParam.IoPollIntervalDesc}" Style="{StaticResource RowDescStyle}"/>
+                                        </StackPanel>
+                                        <TextBox Grid.Column="1" Text="{Binding IoPollInterval, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource ValueBoxStyle}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="2" Padding="20,12,20,12" Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnSave" Content="{DynamicResource S.Sub.save}" Style="{StaticResource PrimaryButtonStyle}" Click="BtnSave_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="btnExit" Content="{DynamicResource S.Common.Exit}" Style="{StaticResource CommonRadiusButtonStyle}" Click="BtnExit_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

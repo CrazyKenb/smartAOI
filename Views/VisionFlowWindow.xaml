@@ -1,0 +1,90 @@
+﻿<Window x:Class="SmartAOI.Views.VisionFlowWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SmartAOI.Core.Controls"
+        Title="{DynamicResource S.VisionFlow.Title}" Height="830" Width="1590"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        WindowStyle="None"
+        WindowState="Maximized"
+        Background="{DynamicResource ThemeBg}"
+        Foreground="{DynamicResource ThemeText}">
+
+    <Window.Resources>
+        
+        <Style x:Key="FlowMenuStyle" TargetType="Menu">
+            <Setter Property="Background" Value="{DynamicResource ThemeTitleBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="Padding" Value="6,2"/>
+        </Style>
+        <Style x:Key="FlowMenuItemStyle" TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{DynamicResource ThemeBg}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                
+                <RowDefinition Height="Auto"/>
+                
+                <RowDefinition Height="*"/>
+                
+                <RowDefinition Height="Auto"/>
+                
+            </Grid.RowDefinitions>
+
+            <controls:TitleBarControl Grid.Row="0" Title="{DynamicResource S.VisionFlow.Title}" TitleIcon="🧩"/>
+
+            <Menu Grid.Row="1" Style="{StaticResource FlowMenuStyle}"
+                  BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,0,0,1">
+                <MenuItem Header="{DynamicResource S.VisionFlow.MenuSolution}" Style="{StaticResource FlowMenuItemStyle}">
+                    <MenuItem Header="{DynamicResource S.VisionFlow.Reload}" Click="ReloadCurrent_Click" Padding="12,7"/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.LoadOther}" Click="LoadOtherFile_Click" Padding="12,7"/>
+                    <Separator/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.Save}" Click="SaveSolution_Click" Padding="12,7"/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.Close}" Click="CloseSolution_Click" Padding="12,7"/>
+                    <Separator/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.GetVersion}" Click="GetVersion_Click" Padding="12,7"/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.GetPath}" Click="GetPath_Click" Padding="12,7"/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.CheckLock}" Click="CheckLock_Click" Padding="12,7"/>
+                    <Separator/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.LockWorkspace}" Click="LockWorkArea_Click" Padding="12,7"/>
+                    <MenuItem Header="{DynamicResource S.VisionFlow.UnlockWorkspace}" Click="UnlockWorkArea_Click" Padding="12,7"/>
+                </MenuItem>
+            </Menu>
+
+            <Grid x:Name="flowPanel" Grid.Row="2" Margin="4,6,4,0" Background="{DynamicResource ThemePanelBg}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="16">
+                    <TextBlock FontSize="17" FontWeight="SemiBold" Text="{Binding CurrentProjectName}"
+                               Foreground="{DynamicResource ThemeText}" Margin="0,8,0,20"/>
+                    <Button Click="Run_Click" Content="{DynamicResource S.Fixed.Start}" Height="38"/>
+                    <ListBox x:Name="stages" Margin="0,16" SelectedIndex="0" Background="{DynamicResource ThemeBg}"
+                             Foreground="{DynamicResource ThemeText}" SelectionChanged="StageChanged">
+                        <ListBoxItem Padding="14" Content="01   ▣    PCB"/>
+                        <ListBoxItem Padding="14" Content="02   ◎    ROI"/>
+                        <ListBoxItem Padding="14" Content="03   ⊞    2D / 3D"/>
+                        <ListBoxItem Padding="14" Content="04   ✓    OK / NG"/>
+                    </ListBox>
+                    <TextBlock Foreground="{DynamicResource ThemeText}" Text="{Binding StatusBar.Run.Text}" FontSize="18"/>
+                </StackPanel>
+                <controls:ImageDisplayControl x:Name="preview" Grid.Column="1" Margin="6"/>
+            </Grid>
+
+            <Border Grid.Row="3" Background="{DynamicResource ThemePanelBg}"
+                    BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="10,3">
+                <TextBlock x:Name="txtStatus" Text="{DynamicResource S.Status.Ready}" FontSize="12"
+                           Foreground="{DynamicResource ThemeSubText}"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
